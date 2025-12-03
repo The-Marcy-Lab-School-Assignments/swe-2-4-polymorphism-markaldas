@@ -50,8 +50,7 @@ const totalArea = shapes.reduce((sum, shape) => sum + shape.getArea(), 0);
 Explain how this code demonstrates **polymorphism**. Why can we call `getArea()` on each shape without checking what type of shape it is?
 
 ## Response 1
-
----
+This code demonstrates **polymorphism** because all the classes have the same method name, and so when you are calling on the method name and calling it for each instance you just call it once instead of calling multiple methods.  
 
 ## Prompt 2
 
@@ -67,22 +66,22 @@ class Media {
   }
 }
 
-class Song {
+class Song extends Media {
   constructor(title, artist) {
-    this.title = title;
+    super(title)
     this.artist = artist;
   }
-  playSong() {
+  play() {
     return `♪ Playing "${this.title}" by ${this.artist}`;
   }
 }
 
-class Podcast {
+class Podcast extends Media {
   constructor(title, host) {
-    this.title = title;
+    super(title)
     this.host = host;
   }
-  playPodcast() {
+  play() {
     return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
   }
 }
@@ -94,11 +93,6 @@ const playlist = [
 ];
 
 playlist.forEach(item => {
-  if (item instanceof Song) {
-    console.log(item.playSong());
-  } else if (item instanceof Podcast) {
-    console.log(item.playPodcast());
-  } else {
     console.log(item.play());
   }
 });
@@ -111,3 +105,4 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+The changes that I made to `Song` and `Podcast` are making them extend from the Media class so that we just can refer to the Media class. I also changed the method names to just `play()` so that when it is being called on in the `playlist.forEach()` it calls on all of the instances. For `playlist.forEach()` I changed it so that we just have `console.log(item.play())` it once and then it will go through all the instances with play() methods in them and execute them. What would happen if I wanted to add a new `Video` class is I was just extend it to `Media` and then I would name a method `play()` that would make the code shorter to execute and less code to write. 
