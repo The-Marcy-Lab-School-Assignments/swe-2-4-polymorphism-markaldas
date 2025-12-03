@@ -3,23 +3,29 @@ const { Payment, CreditCardPayment, PayPalPayment, processPayments } = require('
 
 // ------------------------------------
 // --------- Restaurant System --------
-// ------------------------------------
+// // ------------------------------------
 
-const testRestaurant = () => {
-  const menu = [
-    new Entree('Grilled Salmon', 24, 'fish'),
-    new Dessert('Chocolate Cake', 8, false),
-    new MenuItem('House Salad', 12),
-  ];
-  printDescriptions(menu);
-};
+// const testRestaurant = () => {
+//   const menu = [
+//     new Entree('Grilled Salmon', 24, 'fish'),
+//     new Dessert('Chocolate Cake', 8, false),
+//     new MenuItem('House Salad', 12),
+//   ];
+//   printDescriptions(menu);
+// };
 
-// Uncomment this line to test the function.
-testRestaurant();
+// // Uncomment this line to test the function.
+// testRestaurant();
 
 // ------------------------------------
 // ---------- Payment System ----------
 // ------------------------------------
+const processPaymentss = (payments) => {
+  let firstAmount = 0;
+  payments.forEach((payment) => console.log(`${payment.getDetails()}, ${payment.process()}`))
+  payments.forEach((element) => firstAmount += element.amount)
+  return firstAmount;
+};
 
 const testPayment = () => {
   const payments = [
